@@ -1817,6 +1817,69 @@ textarea.form-input::-webkit-resizer { display: none; }
     margin: 0;
   }
 
+  /* Love Quiz Text */
+.love-quiz p {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Each Question Box */
+.quiz-item {
+  background: #1e1e1e;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+/* Question spacing */
+.quiz-item p {
+  margin-bottom: 10px;
+}
+
+/* Buttons container (IMPORTANT for side-by-side) */
+.quiz-options {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons style */
+.quiz-options button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: white;
+  font-weight: 500;
+}
+
+/* Hover effect */
+.quiz-options button:hover {
+  background: #ff1e4d;
+}
+
+/* Active (selected) button */
+.quiz-options button.active {
+  background: #00c853;
+}
+
+.small-btn button {
+  padding: 5px 12px;
+  font-size: 13px;
+  min-width: 80px;
+  border-radius: 20px;
+}
+
+
+#noBtn {
+  position: relative;
+}
+
+.skill-progress-bg {
+  cursor: pointer;
+}
 
 
   /**

@@ -134,6 +134,72 @@ for (let i = 0; i < formInputs.length; i++) {
   });
 }
 
+let shivamCount = 0;
+let shikhaCount = 0;
+
+function selectAnswer(button, person) {
+
+  // remove active from siblings
+  let buttons = button.parentElement.querySelectorAll("button");
+  buttons.forEach(btn => btn.classList.remove("active"));
+
+  // add active to clicked
+  button.classList.add("active");
+
+  // count logic
+  if (person === "shivam") {
+    shivamCount++;
+  } else {
+    shikhaCount++;
+  }
+
+  // update result
+  document.getElementById("result").innerText =
+    "Shivam: " + shivamCount + " | Shikha: " + shikhaCount;
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100; // random left/right
+  const y = Math.random() * 100 - 50;  // random up/down
+
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+noBtn.addEventListener("click", () => {
+  alert("No option is not allowed 😜");
+});
+
+noBtn.addEventListener("touchstart", () => {
+  noBtn.style.transform = `translate(${Math.random()*200}px, ${Math.random()*100}px)`;
+});
+
+let isDragging = false;
+
+function dragProgress(e, element, valueId) {
+  if (!isDragging) return;
+
+  const rect = element.getBoundingClientRect();
+  let x = e.clientX - rect.left;
+
+  let percent = (x / rect.width) * 100;
+
+  if (percent < 0) percent = 0;
+  if (percent > 100) percent = 100;
+
+  // update bar
+  const fill = element.querySelector(".skill-progress-fill");
+  fill.style.width = percent + "%";
+
+  // update text
+  document.getElementById(valueId).innerText = Math.round(percent) + "%";
+}
+
+// mouse events
+document.addEventListener("mousedown", () => isDragging = true);
+document.addEventListener("mouseup", () => isDragging = false);
+
 
 
 // page navigation variables
